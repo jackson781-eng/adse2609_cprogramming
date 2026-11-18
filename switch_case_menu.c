@@ -1,49 +1,50 @@
+/*This program demonstrates the switch...case construct to display a restaurant menu.*/
+
 //Pre-processor directive
 #include <stdio.h>
 
 int main()
 {
     //Variables to be used in the program
-   int firstNum = 10, secondNum = 7;
+   int choice;//holds the customer's choice
 
-    //Display the values of the above variables
-    printf("Values of 'firstNum' and 'secondNum' are %d and %d respectively.", firstNum, secondNum);
-
-    //Demonstrate the comparison operators
-    printf("\nCOMPARISON OPERATORS");
+    //Display the restaurant menu
+    printf("\n=========================================");
+    printf("\nWELCOME TO THE ADSE2605 RESTAURANT");
+    printf("\n=========================================");
+    printf("\n1.Chips                   -Kes. 150");
+    printf("\n2.Beef Burger             -Kes. 350");
+    printf("\n3.Chicken and rice        -Kes. 400");
+    printf("\n4.Vegetable Salad         -Kes. 450");
+    printf("\n5.Fresh Juice             -Kes. 100");
     printf("\n=========================================");
 
-    //Equal to '==' operator
-    printf("\n%d equal to (==) %d ? %d", firstNum, secondNum, firstNum == secondNum);
-    //Not equal to '!=' operator
-    printf("\n%d not equal to (!=) %d ? %d", firstNum, secondNum, firstNum != secondNum);
-    //Greater than '>' operator
-    printf("\n%d greater than (>) %d ? %d", firstNum, secondNum, firstNum > secondNum);
-    //Greater than or equals to '>=' operator
-    printf("\n%d greater than or equal to (>=) %d ? %d", firstNum, secondNum, firstNum >= secondNum);
-    //Less than '<' operator
-    printf("\n%d less than (<) %d ? %d", firstNum, secondNum, firstNum < secondNum);
-    //Less than or equals to '<=' operator
-    printf("\n%d less than or equal to (<=) %d ? %d", firstNum, secondNum, firstNum <= secondNum);
+    //Prompt the user to select a food item
+    printf("Please enter the meal drink of your choice(1 - 5):\n");
+    scanf("%d",&choice);
 
-    printf("\n=========================================");
-
-    //Demonstrate the various logical operators
-    printf("\nLOGICAL OPERATORS");
-    printf("\n=========================================");
-
-    //Logical AND : Evaluates to true if both operands are true
-    printf("\nLOGICAL AND (&&)");
-    printf("\n(%d > %d) && (%d > 0) = %d", firstNum, secondNum, firstNum, (firstNum > secondNum) && (firstNum > 0));
-
-    //Logical OR : Evaluates to true if either of the operands is true
-    printf("\nLOGICAL OR (||)");
-    printf("\n(%d < %d) || (%d < 0) = %d", firstNum, secondNum, firstNum, (firstNum < secondNum) || (firstNum < 0));
-
-    //Logical NOT : reverses truth value of the expression
-    printf("\nLOGICAL NOT (!)");
-    printf("\n!(%d < %d) = %d", firstNum, secondNum, !(firstNum < secondNum));
-    printf("\n=========================================");
-
+    //Use the switch case to determine the selected item.
+    //Each case represents one item on the restaurant menu
+    switch (choice)
+    {
+        case 1:
+            printf("You selected chips. Price: Kes. 150\nYour meal will be served shortly.");
+            break;
+        case 2:
+            printf("You selected Beef Burger. Price: Kes. 350\nYour meal will be served shortly.");
+            break;
+        case 3:
+            printf("You selected Chicken and Rice. Price: Kes. 400\nYour meal will be served shortly.");
+            break;
+        case 4:
+            printf("You selected Vegetable Salad. Price: Kes. 450\nYour meal will be served shortly.");
+            break;
+        case 5:
+            printf("You selected Fresh Juice. Price: Kes. 100\nYour drink will be served shortly.");
+            break;
+        default://Handle choices less than 1 or greater than 5
+            printf("Invalid Choice.\nPlease enter values between 1 - 5.\n");
+            break;
+    }
     return 0;
 }
